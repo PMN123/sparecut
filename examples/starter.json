@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "title": "New project",
+  "unit": "cm",
+  "scraps": [
+    {
+      "w": 15,
+      "h": 10,
+      "blocked": []
+    }
+  ],
+  "fresh": {
+    "w": 21,
+    "h": 29
+  },
+  "parts": [
+    {
+      "name": "Card",
+      "w": 6,
+      "h": 4,
+      "count": 1,
+      "turn": "locked"
+    }
+  ]
+}

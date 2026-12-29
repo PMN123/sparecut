@@ -1,0 +1,670 @@
+[
+  {
+    "scenario": "fixed",
+    "job": {
+      "version": 1,
+      "title": "Holiday gift drive",
+      "unit": "cm",
+      "scraps": [
+        {
+          "w": 18,
+          "h": 12,
+          "blocked": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ]
+        }
+      ],
+      "fresh": {
+        "w": 21,
+        "h": 29
+      },
+      "parts": [
+        {
+          "name": "Note card",
+          "w": 8,
+          "h": 6,
+          "count": 2,
+          "turn": "locked"
+        },
+        {
+          "name": "Gift tag",
+          "w": 6,
+          "h": 4,
+          "count": 3,
+          "turn": "locked"
+        },
+        {
+          "name": "Seal label",
+          "w": 4,
+          "h": 3,
+          "count": 2,
+          "turn": "locked"
+        }
+      ]
+    },
+    "status": "optimal",
+    "needed": 192,
+    "usable": 192,
+    "pieces": 7,
+    "piecesFromScraps": 6,
+    "newSheets": 1,
+    "placementChecks": 112683,
+    "attempts": [
+      {
+        "k": 0,
+        "probes": 112683,
+        "outcome": "ruled out"
+      }
+    ],
+    "turned": [],
+    "layout": [
+      {
+        "id": "B1",
+        "part": 1,
+        "copy": 0,
+        "board": 0,
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4,
+        "rotated": false
+      },
+      {
+        "id": "B2",
+        "part": 1,
+        "copy": 1,
+        "board": 0,
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4,
+        "rotated": false
+      },
+      {
+        "id": "B3",
+        "part": 1,
+        "copy": 2,
+        "board": 0,
+        "x": 0,
+        "y": 4,
+        "w": 6,
+        "h": 4,
+        "rotated": false
+      },
+      {
+        "id": "A1",
+        "part": 0,
+        "copy": 0,
+        "board": 0,
+        "x": 6,
+        "y": 4,
+        "w": 8,
+        "h": 6,
+        "rotated": false
+      },
+      {
+        "id": "A2",
+        "part": 0,
+        "copy": 1,
+        "board": 1,
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 6,
+        "rotated": false
+      },
+      {
+        "id": "C1",
+        "part": 2,
+        "copy": 0,
+        "board": 0,
+        "x": 14,
+        "y": 4,
+        "w": 4,
+        "h": 3,
+        "rotated": false
+      },
+      {
+        "id": "C2",
+        "part": 2,
+        "copy": 1,
+        "board": 0,
+        "x": 14,
+        "y": 7,
+        "w": 4,
+        "h": 3,
+        "rotated": false
+      }
+    ]
+  },
+  {
+    "scenario": "one tag may turn",
+    "job": {
+      "version": 1,
+      "title": "Holiday gift drive",
+      "unit": "cm",
+      "scraps": [
+        {
+          "w": 18,
+          "h": 12,
+          "blocked": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ]
+        }
+      ],
+      "fresh": {
+        "w": 21,
+        "h": 29
+      },
+      "parts": [
+        {
+          "name": "Note card",
+          "w": 8,
+          "h": 6,
+          "count": 2,
+          "turn": "locked"
+        },
+        {
+          "name": "Gift tag",
+          "w": 6,
+          "h": 4,
+          "count": 3,
+          "turn": "one"
+        },
+        {
+          "name": "Seal label",
+          "w": 4,
+          "h": 3,
+          "count": 2,
+          "turn": "locked"
+        }
+      ]
+    },
+    "status": "optimal",
+    "needed": 192,
+    "usable": 192,
+    "pieces": 7,
+    "piecesFromScraps": 7,
+    "newSheets": 0,
+    "placementChecks": 14562,
+    "attempts": [
+      {
+        "k": 0,
+        "probes": 14562,
+        "outcome": "fit"
+      }
+    ],
+    "turned": [
+      "B3"
+    ],
+    "layout": [
+      {
+        "id": "A1",
+        "part": 0,
+        "copy": 0,
+        "board": 0,
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 6,
+        "rotated": false
+      },
+      {
+        "id": "A2",
+        "part": 0,
+        "copy": 1,
+        "board": 0,
+        "x": 0,
+        "y": 6,
+        "w": 8,
+        "h": 6,
+        "rotated": false
+      },
+      {
+        "id": "B1",
+        "part": 1,
+        "copy": 0,
+        "board": 0,
+        "x": 12,
+        "y": 4,
+        "w": 6,
+        "h": 4,
+        "rotated": false
+      },
+      {
+        "id": "B2",
+        "part": 1,
+        "copy": 1,
+        "board": 0,
+        "x": 12,
+        "y": 8,
+        "w": 6,
+        "h": 4,
+        "rotated": false
+      },
+      {
+        "id": "B3",
+        "part": 1,
+        "copy": 2,
+        "board": 0,
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 6,
+        "rotated": true
+      },
+      {
+        "id": "C1",
+        "part": 2,
+        "copy": 0,
+        "board": 0,
+        "x": 8,
+        "y": 6,
+        "w": 4,
+        "h": 3,
+        "rotated": false
+      },
+      {
+        "id": "C2",
+        "part": 2,
+        "copy": 1,
+        "board": 0,
+        "x": 8,
+        "y": 9,
+        "w": 4,
+        "h": 3,
+        "rotated": false
+      }
+    ]
+  },
+  {
+    "scenario": "extra damage at x=17 y=11",
+    "job": {
+      "version": 1,
+      "title": "Holiday gift drive",
+      "unit": "cm",
+      "scraps": [
+        {
+          "w": 18,
+          "h": 12,
+          "blocked": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            215
+          ]
+        }
+      ],
+      "fresh": {
+        "w": 21,
+        "h": 29
+      },
+      "parts": [
+        {
+          "name": "Note card",
+          "w": 8,
+          "h": 6,
+          "count": 2,
+          "turn": "locked"
+        },
+        {
+          "name": "Gift tag",
+          "w": 6,
+          "h": 4,
+          "count": 3,
+          "turn": "one"
+        },
+        {
+          "name": "Seal label",
+          "w": 4,
+          "h": 3,
+          "count": 2,
+          "turn": "locked"
+        }
+      ]
+    },
+    "status": "optimal",
+    "needed": 192,
+    "usable": 191,
+    "pieces": 7,
+    "piecesFromScraps": 5,
+    "newSheets": 1,
+    "placementChecks": 0,
+    "attempts": [],
+    "turned": [
+      "B1"
+    ],
+    "layout": [
+      {
+        "id": "A1",
+        "part": 0,
+        "copy": 0,
+        "board": 0,
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 6,
+        "rotated": false
+      },
+      {
+        "id": "A2",
+        "part": 0,
+        "copy": 1,
+        "board": 0,
+        "x": 8,
+        "y": 4,
+        "w": 8,
+        "h": 6,
+        "rotated": false
+      },
+      {
+        "id": "C1",
+        "part": 2,
+        "copy": 0,
+        "board": 0,
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 3,
+        "rotated": false
+      },
+      {
+        "id": "C2",
+        "part": 2,
+        "copy": 1,
+        "board": 0,
+        "x": 0,
+        "y": 6,
+        "w": 4,
+        "h": 3,
+        "rotated": false
+      },
+      {
+        "id": "B1",
+        "part": 1,
+        "copy": 0,
+        "board": 0,
+        "x": 4,
+        "y": 6,
+        "w": 4,
+        "h": 6,
+        "rotated": true
+      },
+      {
+        "id": "B2",
+        "part": 1,
+        "copy": 1,
+        "board": 1,
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4,
+        "rotated": false
+      },
+      {
+        "id": "B3",
+        "part": 1,
+        "copy": 2,
+        "board": 1,
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4,
+        "rotated": false
+      }
+    ]
+  },
+  {
+    "scenario": "two scraps",
+    "job": {
+      "version": 1,
+      "title": "Library bookmarks",
+      "unit": "in",
+      "scraps": [
+        {
+          "w": 8,
+          "h": 6,
+          "blocked": [
+            0,
+            1,
+            8,
+            9,
+            16,
+            17
+          ]
+        },
+        {
+          "w": 5,
+          "h": 7,
+          "blocked": [
+            18,
+            19,
+            23,
+            24
+          ]
+        }
+      ],
+      "fresh": {
+        "w": 8,
+        "h": 11
+      },
+      "parts": [
+        {
+          "name": "Bookmark",
+          "w": 2,
+          "h": 6,
+          "count": 4,
+          "turn": "free"
+        },
+        {
+          "name": "Spine label",
+          "w": 1,
+          "h": 3,
+          "count": 4,
+          "turn": "free"
+        },
+        {
+          "name": "Pocket",
+          "w": 2,
+          "h": 2,
+          "count": 2,
+          "turn": "locked"
+        }
+      ]
+    },
+    "status": "optimal",
+    "needed": 68,
+    "usable": 73,
+    "pieces": 10,
+    "piecesFromScraps": 10,
+    "newSheets": 0,
+    "placementChecks": 228,
+    "attempts": [
+      {
+        "k": 0,
+        "probes": 228,
+        "outcome": "fit"
+      }
+    ],
+    "turned": [],
+    "layout": [
+      {
+        "id": "A1",
+        "part": 0,
+        "copy": 0,
+        "board": 0,
+        "x": 2,
+        "y": 0,
+        "w": 2,
+        "h": 6,
+        "rotated": false
+      },
+      {
+        "id": "A2",
+        "part": 0,
+        "copy": 1,
+        "board": 0,
+        "x": 4,
+        "y": 0,
+        "w": 2,
+        "h": 6,
+        "rotated": false
+      },
+      {
+        "id": "A3",
+        "part": 0,
+        "copy": 2,
+        "board": 0,
+        "x": 6,
+        "y": 0,
+        "w": 2,
+        "h": 6,
+        "rotated": false
+      },
+      {
+        "id": "A4",
+        "part": 0,
+        "copy": 3,
+        "board": 1,
+        "x": 0,
+        "y": 0,
+        "w": 2,
+        "h": 6,
+        "rotated": false
+      },
+      {
+        "id": "B1",
+        "part": 1,
+        "copy": 0,
+        "board": 0,
+        "x": 0,
+        "y": 3,
+        "w": 1,
+        "h": 3,
+        "rotated": false
+      },
+      {
+        "id": "B2",
+        "part": 1,
+        "copy": 1,
+        "board": 0,
+        "x": 1,
+        "y": 3,
+        "w": 1,
+        "h": 3,
+        "rotated": false
+      },
+      {
+        "id": "B3",
+        "part": 1,
+        "copy": 2,
+        "board": 1,
+        "x": 2,
+        "y": 0,
+        "w": 1,
+        "h": 3,
+        "rotated": false
+      },
+      {
+        "id": "B4",
+        "part": 1,
+        "copy": 3,
+        "board": 1,
+        "x": 2,
+        "y": 3,
+        "w": 1,
+        "h": 3,
+        "rotated": false
+      },
+      {
+        "id": "C1",
+        "part": 2,
+        "copy": 0,
+        "board": 1,
+        "x": 3,
+        "y": 0,
+        "w": 2,
+        "h": 2,
+        "rotated": false
+      },
+      {
+        "id": "C2",
+        "part": 2,
+        "copy": 1,
+        "board": 1,
+        "x": 3,
+        "y": 5,
+        "w": 2,
+        "h": 2,
+        "rotated": false
+      }
+    ]
+  }
+]

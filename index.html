@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123c33">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; worker-src blob:; img-src 'self' file: data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Sparecut · Paper planner</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <script src="solver.js" defer></script>
+  <script src="examples.js" defer></script>
+  <script src="drawing.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to cutting mat</a>
+  <header>
+    <nav class="wide" aria-label="Project tools">
+      <div class="brand"><img src="mark.svg" alt="" width="38" height="38">Sparecut</div>
+      <div class="spacer"></div>
+      <button aria-label="How it works" data-cmd="help" data-icon="help" class="plain"><span>How it works</span></button>
+      <div class="divider"></div>
+      <button aria-label="Open project" data-cmd="open" data-icon="open" class="plain"><span>Open</span></button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button aria-label="Save project" data-cmd="save" data-icon="save" class="plain"><span>Save</span></button>
+      <button data-cmd="samples" data-icon="samples" class="outline">Projects</button>
+    </nav>
+  </header>
+  <main class="wide">
+    <noscript>Enable JavaScript to run the local paper planner.</noscript>
+    <div class="heading">
+      <div>
+        <button class="title-button" data-cmd="rename" aria-label="Rename project"><h1 id="title">Sparecut</h1><span data-icon="edit"></span></button>
+        <p id="summary"></p>
+      </div>
+      <div class="actions">
+        <button data-cmd="undo" data-icon="undo" class="outline square" aria-label="Undo" title="Undo"></button>
+        <button data-cmd="redo" data-icon="redo" class="outline square" aria-label="Redo" title="Redo"></button>
+        <button data-cmd="guide" data-icon="guide" class="primary" disabled>Cut guide</button>
+      </div>
+    </div>
+    <div class="layout">
+      <section id="cuts" class="panel" aria-label="Cut list">
+        <div class="bar"><h2>Cut list</h2><button data-cmd="unit" id="unit" class="small outline"></button></div>
+        <div id="rows"></div>
+        <button class="add" data-cmd="add" data-icon="plus">Add piece</button>
+      </section>
+      <section id="workspace" aria-label="Paper layout" tabindex="-1">
+        <div id="sheets"></div>
+        <div id="mat" tabindex="0" aria-label="Scrap grid" role="group">
+          <div id="drawing"></div>
+          <div id="liveCell" aria-live="polite" class="sr"></div>
+        </div>
+        <div id="matFoot"></div>
+      </section>
+      <aside id="plan" class="panel" aria-label="Plan and alternatives"></aside>
+    </div>
+    <footer>
+      <p><span data-icon="info"></span> Whole units. Cuts can share an edge. Add any trim margin to your sizes.</p>
+      <p><span data-icon="local"></span> Works offline · Save to keep edits</p>
+    </footer>
+  </main>
+  <div class="sr" id="announce" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+  <section id="printout"></section>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "title": "Holiday gift drive",
+  "unit": "cm",
+  "scraps": [
+    {
+      "w": 18,
+      "h": 12,
+      "blocked": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ]
+    }
+  ],
+  "fresh": {
+    "w": 21,
+    "h": 29
+  },
+  "parts": [
+    {
+      "name": "Note card",
+      "w": 8,
+      "h": 6,
+      "count": 2,
+      "turn": "locked"
+    },
+    {
+      "name": "Gift tag",
+      "w": 6,
+      "h": 4,
+      "count": 3,
+      "turn": "one"
+    },
+    {
+      "name": "Seal label",
+      "w": 4,
+      "h": 3,
+      "count": 2,
+      "turn": "locked"
+    }
+  ]
+}

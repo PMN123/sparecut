@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "title": "Library bookmarks",
+  "unit": "in",
+  "scraps": [
+    {
+      "w": 8,
+      "h": 6,
+      "blocked": [
+        0,
+        1,
+        8,
+        9,
+        16,
+        17
+      ]
+    },
+    {
+      "w": 5,
+      "h": 7,
+      "blocked": [
+        18,
+        19,
+        23,
+        24
+      ]
+    }
+  ],
+  "fresh": {
+    "w": 8,
+    "h": 11
+  },
+  "parts": [
+    {
+      "name": "Bookmark",
+      "w": 2,
+      "h": 6,
+      "count": 4,
+      "turn": "free"
+    },
+    {
+      "name": "Spine label",
+      "w": 1,
+      "h": 3,
+      "count": 4,
+      "turn": "free"
+    },
+    {
+      "name": "Pocket",
+      "w": 2,
+      "h": 2,
+      "count": 2,
+      "turn": "locked"
+    }
+  ]
+}
