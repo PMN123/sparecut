@@ -355,3 +355,149 @@ form input:not(.name),form select{margin:8px 0 15px;font-size:1rem;height:40px;p
 
 @media(max-height:800px) and (min-width:851px){dialog.large{max-height:96svh}dialog.large .dialogbar{padding:8px 20px}dialog.large .dialogbody{padding:12px 22px}dialog.large .guideheading{margin:10px 0}dialog.large .guidetools{padding-bottom:9px}dialog.large td,dialog.large th{padding:7px 4px}}
 @media print{.guidepage:not(.dense):has(tbody tr:nth-child(10)) .guideboard svg{height:65mm}}
+
+/* The cutting room. Keep the printable guide on white paper. */
+@media screen {
+  :root {
+    --ink:#23212d;--bg:#191820;--line:#464350;--green:#d9f65e;--mint:#343439;
+    --faded:#bcb8c6;--dim:#393744;--chip:#aca8be;--accent:#dbf675;
+    --panel:#24232d;--mono:"SFMono-Regular",Menlo,Consolas,monospace;
+    --sans:"Helvetica Neue",Avenir,"Segoe UI",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  body,header{color:#faf9f1}
+  header {background:var(--bg);border-color:var(--line)}
+  .brand {color:#fafaf5;font-size:1.84rem;font-weight:780;letter-spacing:-.066em}
+  .brand img{width:34px;height:34px}
+  nav{height:70px}
+  .heading{padding:26px 0 24px}
+  h1 {font:700 clamp(34px,3.57vw,58px)/1.03 var(--sans);letter-spacing:-.055em}
+  h2 {font-size:1.32rem;letter-spacing:-.035em}
+  h3 {font-weight:650}
+  button {font-weight:560}
+  .title-button .ic,.remove {color:#afa9be}
+  .plain,.outline,.primary,.secondary,.add,.brush,.measure,.tab {border-radius:5px}
+  .outline,.secondary{background:transparent;border-color:#57545f;color:#fffcf4}
+  .primary{background:var(--green);color:#1f1e1d;font-weight:700;box-shadow:0 1px 1px #10131e22}
+  .primary:hover:not(:disabled){background:#eefca5}
+  .plain:hover:not(:disabled),.outline:hover:not(:disabled),.remove:hover:not(:disabled),
+  .stock:hover:not(:disabled),.add:hover:not(:disabled),.secondary:hover:not(:disabled){background:#393642}
+  .plain:disabled,.outline:disabled,.add:disabled,.primary:disabled{opacity:.47}
+  .add{border-color:#666372;color:#f6f4ff}
+  #summary{font-size:.96rem;margin-top:9px}
+  #summary b {color:#958ca7;padding:0 7px}
+  button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline-color:var(--green)}
+  .layout{gap:clamp(12px,1.12vw,20px)}
+  .panel,#workspace {box-shadow:none;border:1px solid var(--line);border-radius:9px}
+  .panel {background:var(--panel)}
+  .panel .bar {padding-bottom:4px}
+  .cut-row {border-color:var(--line);position:relative}
+  .chip,.block-icon{color:#211e29;font-weight:720;border-radius:3px}
+  .row-label .chip {height:28px;min-width:28px;font-family:var(--mono);font-size:.91rem}
+  .name{padding-inline:4px;font-weight:580;font-size:1.04rem}
+  .cut-values input:not(.name),.cut-values select{background-color:#191820;border-color:#504c5b;border-radius:5px;
+    height:37px;font-size:.94rem;font-variant-numeric:tabular-nums}
+  .cut-values input:not(.name):invalid{color:#491927}
+  .cut-values small {font-weight:470;margin-bottom:6px}
+  .cut-values select {background-image:linear-gradient(45deg,transparent 50%,#edeaf4 50%),linear-gradient(135deg,#edeaf4 50%,transparent 50%)}
+  .name:hover,.name:focus{background:#191820;border-color:#5d586a}
+  .cut-row.tracked .chip{outline:2px solid var(--chip);outline-offset:2px}
+  .cut-row.tracked .name{color:#fff}
+  .cut-row.tracked:before{content:"";position:absolute;inset:10px -8px -8px;border-radius:5px;background:#fff1;pointer-events:none}
+  #workspace {background:#3e355b;border-color:#504e5f;box-shadow:none}
+  #workspace:focus-visible,#mat:focus-visible{outline-color:var(--green)}
+  #sheets,#matFoot {background:#2a2737;color:#fff;border-color:#514763}
+  #tabs {gap:6px;scrollbar-color:#716888 transparent}
+  .tab,.measure,.brush {color:#eae5f9}
+  .tab.current {color:#252230;background:#f5f1ff}
+  .tab.plus,.brush {border-color:#7c7490}
+  .tab,.brush,.measure{font-weight:540}
+  .brush.selected,.brush.selected:hover:not(:disabled){background:var(--green)}
+  #mat {
+    background-color:#4b3e72;
+    background-image:radial-gradient(#e8dcff72 .9px,transparent 1.05px),
+      linear-gradient(#e2d7ff0a 1px,transparent 1px),
+      linear-gradient(90deg,#e2d7ff0a 1px,transparent 1px),
+      linear-gradient(132deg,#534574,#423764);
+    background-size:18px 18px,18px 18px,18px 18px,100% 100%;
+    background-position:0 0,8.5px 8.5px,8.5px 8.5px,center;
+  }
+  #drawing>svg{filter:drop-shadow(0 4px 0 #17102777) drop-shadow(0 11px 9px #180d2e49)}
+  #drawing [data-piece]>rect:first-of-type, #drawing [data-piece] g>rect:first-of-type {stroke:#292336;stroke-width:1.9}
+  #drawing [data-piece] text{font-family:var(--sans);letter-spacing:-.02em}
+  #drawing [data-piece].tracked{opacity:1;filter:drop-shadow(0 3px 4px #1d092b7f)}
+  #drawing [data-piece].tracked rect:first-of-type {stroke:#fff;stroke-width:4}
+  #drawing [data-piece].tracked rect[stroke-dasharray]{stroke-width:2;opacity:.7}
+  #drawing:has(.tracked) [data-piece]:not(.tracked){opacity:.6}
+  #matFoot {font-weight:470;font-size:.82rem}
+  #matFoot strong {font-weight:560}
+  #matFoot i{border-radius:1px}
+  .text-link{color:#c8c3d4}
+  .count {font-weight:500;align-items:baseline;gap:12px;line-height:1.16}
+  .count strong{font:650 4.55rem/.98 var(--sans);letter-spacing:-.075em}
+  .cert {border-radius:3px;background:#3b422c;color:#d4f980;padding:5px 7px}
+  .cert.warm{background:#503622;color:#ffe2b8}
+  .scrap-use {font-size:.98rem}
+  .meter {margin:20px 0 13px;gap:4px}
+  .meter i {height:8px;border-radius:0}
+  .tip,.aside-tip,.alert{background:#363344;border:1px solid #4e495f;border-radius:6px}
+  .tip p,.aside-tip p,.alert p{font-size:.92rem;color:#e1ddea}
+  .tip h3,.aside-tip h3,.alert h3{letter-spacing:-.03em;font-size:1.23rem;line-height:1.2}
+  .kicker {font:600 .72rem/1.3 var(--mono);letter-spacing:.065em;color:var(--green)}
+  .kicker .ic {width:18px;height:18px}
+  .tip.pending,.tip.clear {background:#2f382f;border-color:#5d7253}
+  .tip.pending .plain.full:hover {background:#525849}
+  .tip.clear .secondary {color:var(--green);border-color:#78876c}
+  .tip.pending h3{padding-right:12px}
+  button[data-cmd="preview"],button[data-cmd="accept"] {min-height:43px}
+  .stock .ic:first-child {border-radius:4px}
+  dialog{color-scheme:light;--line:#d4d1d8;--faded:#524e5e;--green:#2a2633;background:#fffefa;border-radius:12px}
+  dialog button:focus-visible,dialog select:focus-visible,dialog input:focus-visible{outline-color:#5c35c3}
+  dialog .outline,dialog .secondary {color:#23212d;border-color:#c4bfcf}
+  dialog .plain:hover:not(:disabled),dialog .outline:hover:not(:disabled){background:#efedf4}
+  dialog .primary,dialog .primary:hover:not(:disabled){color:#202025;background:#cce853}
+  dialog .kicker{color:#583ba2}
+  dialog::backdrop {background:#130d22bf}
+  #toast{background:#fffdf6;color:#221f2e;border-radius:6px}
+  @media(prefers-reduced-motion:no-preference){
+    .chip,.cut-row:before,.tip .ic,.primary{transition:transform .24s cubic-bezier(.24,.84,.27,1)}
+    #drawing [data-piece]{transition:opacity .16s ease,filter .18s ease}
+    #drawing [data-piece].tracked rect[stroke-dasharray]{animation:cut-path 1.35s linear 2}
+    .tip:has([data-cmd="preview"]:is(:hover,:focus-visible)) .kicker .ic{transform:rotate(90deg)}
+    .primary:active:not(:disabled){transform:translateY(2px)}
+    .meter i {transform-origin:left;animation:unfurl .44s cubic-bezier(.17,.85,.2,1)}
+    dialog[open]{animation:paper-up .23s ease-out}
+    @keyframes cut-path{to{stroke-dashoffset:-28}}
+    @keyframes unfurl{from{scale:.2 1}}
+    @keyframes paper-up{from{opacity:.55;translate:0 10px}}
+  }
+  @media(max-width:1160px){
+    #matFoot {font-size:.78rem}
+    .panel{padding-inline:15px}
+    .tip h3,.aside-tip h3,.alert h3{font-size:1.09rem}
+    .tip p,.aside-tip p,.alert p{font-size:.86rem}
+  }
+  @media(max-width:1050px) and (min-width:761px){
+    .heading{padding:19px 0}
+    .count strong{font-size:3.14rem}
+    .result {padding-top:5px}
+  }
+  @media(max-width:760px){
+    nav {height:61px}.heading{padding:21px 0 16px}
+    .brand {font-size:1.32rem;gap:6px}.brand img{width:28px;height:28px}
+    h1{font-size:clamp(29px,8.2vw,42px)}
+    #summary{font-size:.84rem;margin-top:7px}#summary b{padding:0 2px}
+    #matFoot{font-size:.77rem}.tab,.measure,.brush{font-size:.83rem}
+    .count strong{font-size:3.16rem}.count{gap:7px;font-size:1.07rem}
+    .panel{padding:15px}
+    .cut-values input:not(.name),.cut-values select,.name {font-size:16px}
+    .cut-values input:not(.name),.cut-values select{height:41px}
+    .tip h3,.aside-tip h3,.alert h3{font-size:1.22rem}
+    .tip p,.aside-tip p,.alert p{font-size:.94rem}
+  }
+  @media(max-width:380px){
+    .brand{font-size:1.19rem}.brand img{width:25px;height:25px}
+    #summary {font-size:.75rem}.tab,.tools button{font-size:.74rem}
+    #matFoot{font-size:.71rem}
+  }
+}

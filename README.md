@@ -1,5 +1,7 @@
 # Sparecut
 
+[Try the cutting table](https://pmn123.github.io/demo-lab/sparecut/). Select **Preview turn** to watch the pieces move into position and the gift tag rotate. Check the cut guide before saving.
+
 Sparecut arranges rectangular pieces around damaged areas of leftover paper and looks for a layout that opens the fewest new sheets. It can test whether rotating just one copy would help.
 
 Open [index.html](index.html) locally in a desktop browser. Keep the scripts, stylesheet and icon together. The planner works offline. **Save** downloads a JSON project and **Open** restores one. Unsaved edits last only in this tab.

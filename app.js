@@ -224,11 +224,116 @@ function renderSheets(){
   if(currentTab)tabBar.scrollLeft=Math.max(0,currentTab.offsetLeft-tabBar.offsetLeft-45);
 }
 let brush=null;
+// Only the on-screen SVG gets a moving inner group. Keep the transparent
+// hit plane, printed guide, download and solver coordinates unchanged.
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let priorSheet, highlighted = null;
+function shadePaper() {
+  const svg = $('#drawing svg');
+  if (!svg || painting) return;
+  // The repeating highlights follow each physical piece in the preview.
+  // Do not add artwork or dimensions to the print and SVG export paths.
+  const id = 'surface';
+  svg.querySelector('defs').insertAdjacentHTML('beforeend',`
+    <pattern id="${id}" width="17" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <path d="M1 1h.7m6 1h1M4 8h2m6 1h.5m2-4h1M2 11h1" stroke="#fff" stroke-opacity=".24" stroke-width=".9"/>
+      <path d="M2 5h1.3M10 6h1M7 11h.4m5-9h1" stroke="#331d5a" stroke-opacity=".13" stroke-width=".85"/>
+    </pattern>`);
+  for (const group of svg.querySelectorAll('[data-piece]')) {
+    const face = group.querySelector('rect');
+    const grain = face.cloneNode();
+    grain.removeAttribute('stroke');
+    grain.removeAttribute('stroke-width');
+    grain.setAttribute('fill','url(#'+id+')');
+    grain.setAttribute('data-grain','');
+    face.after(grain);
+  }
+}
+function arrange(pieces) {
+  if (inFlight || painting) return;
+  const grid = paper(current(), active);
+  const previous = priorSheet;
+  priorSheet={sheet:active, w:grid.w, h:grid.h, pieces};
+  if (calm.matches || document.hidden || !Element.prototype.animate) return;
+  const scale = Number($('#drawing [data-hit]').dataset.u);
+  const shared = previous?.sheet===active && previous.w===grid.w && previous.h===grid.h;
+  const order = $$('#drawing [data-piece]');
+  for (const [i,piece] of pieces.entries()) {
+    const old = shared && previous.pieces.find(p=>tag(p)===tag(piece));
+    const group=order[i];
+    const same=old && (old.w===piece.w && old.h===piece.h || old.w===piece.h && old.h===piece.w);
+    const turn = same && old.rotated!==piece.rotated;
+    const dx=same?(old.x+old.w/2-piece.x-piece.w/2)*scale:0;
+    const dy=same?(old.y+old.h/2-piece.y-piece.h/2)*scale:0;
+    if(same && !dx && !dy && !turn) continue;
+    const sheet = document.createElementNS(group.namespaceURI,'g');
+    const items=Array.from(group.children).filter(item=>item.tagName!=='title');
+    sheet.append(...items);
+    group.append(sheet);
+    sheet.style.transformBox='fill-box';
+    sheet.style.transformOrigin='center';
+    const angle=turn?(piece.rotated?-90:90):0;
+    const keyframes=same?[
+      {transform:`translate(${dx}px,${dy}px) rotate(${angle}deg)`},
+      {transform:`translate(${dx*.45}px,${dy*.45-15}px) rotate(${angle*.58-3}deg) scale(1.04)`,offset:.44},
+      {transform:'translate(0,0) rotate(0)'}
+    ]:[
+      {opacity:.1,transform:`translateY(${previous?-35:-16}px) rotate(-5deg) scale(.9)`},
+      {opacity:1,transform:'translateY(0) rotate(0) scale(1)'}
+    ];
+    sheet.animate(keyframes, {duration:same?570:370,delay:Math.min(i,7)*29+(previous&&!same?155:0),
+      easing:'cubic-bezier(.22,.65,.24,1)',fill:'backwards'});
+  }
+}
+calm.addEventListener('change',()=>{
+  if(calm.matches) $('#drawing').getAnimations({subtree:true}).forEach(a=>a.cancel());
+});
+
+// Locate a whole group from the list or one paper piece from the mat.
+function trace(group, single='') {
+  const key=group===undefined ? '' : String(group)+single;
+  if(highlighted===key) return;
+  highlighted=key;
+  for (const node of $$('#drawing [data-piece]')) {
+    const code=node.dataset.piece;
+    node.classList.toggle('tracked',!!key && (single?code===single:code[0]===symbol(group)));
+  }
+  for(const row of $$('#rows .cut-row')) row.classList.toggle('tracked',!!key && +row.dataset.id===group);
+}
+function traceRow(e) {
+  const row=e.target.closest('.cut-row');
+  trace(row?+row.dataset.id:undefined);
+}
+$('#rows').addEventListener('pointerover',traceRow);
+$('#rows').addEventListener('focusin',traceRow);
+$('#rows').addEventListener('pointerleave',()=>trace());
+$('#rows').addEventListener('focusout',()=>trace());
+$('#mat').addEventListener('pointermove',e=>{
+  if (painting || e.pointerType==='touch') return;
+  const cell=cellAt(e), piece=cell && pieceAt(cell);
+  trace(piece?.part,piece?tag(piece):'');
+});
+$('#mat').addEventListener('pointerleave',()=>trace());
+function traceTurn(e){
+  const turn = output?.alternative?.turned;
+  if (turn && e.target.closest('[data-cmd="preview"]')) trace(turn.part,tag(turn));
+  else trace();
+}
+$('#plan').addEventListener('pointerover',traceTurn);
+$('#plan').addEventListener('focusin',traceTurn);
+$('#plan').addEventListener('pointerleave',()=>trace());
+$('#plan').addEventListener('focusout',()=>trace());
+
 function renderBoard(){
   const j=current(),r=result();
   const planJob=painting?brush:j;
   const pieces=(r?.placements||[]).filter(c=>c.board===active);
   $('#drawing').innerHTML=draw(planJob,r,active,{paint:painting,focus:selected});
+  shadePaper();
+  arrange(pieces);
+  highlighted=null;
+  const focused = document.activeElement?.closest('.cut-row');
+  trace(focused?+focused.dataset.id:undefined);
   const mat=$('#mat');
   mat.setAttribute('aria-label',painting?'Mark damage. Use arrow keys to move, Space to toggle, then Done.':sheet(j,active)+'. Use arrow keys to explore cells, or open the cut guide for all positions.');
   const focus=pieces.find(c=>tag(c)===selected);
@@ -257,7 +362,7 @@ function renderPlan(){
   let summary='';
   if(allowed(r)){
     summary=`<div class="result"><div class="count"><strong>${r.fresh}</strong> new sheet${r.fresh===1?'':'s'}</div>${cert}
-      <div class="meter" aria-hidden="true">${segments.map(c=>`<i style="background:${c.board<j.scraps.length?colors[c.part]:'#dfdfd7'}"></i>`).join('')}</div>
+      <div class="meter" aria-hidden="true">${segments.map(c=>`<i style="background:${c.board<j.scraps.length?colors[c.part]:'#65616b'}"></i>`).join('')}</div>
       <div class="scrap-use"><strong>${placed.length} of ${needs(j)}</strong> pieces from scraps</div>
       <p>${onScraps} of ${stock(j)} ${j.unit}² used on scraps</p>
       ${r.status==='bounded'?`<p>At least ${r.lower} new. This layout is checked, but a smaller count may work.</p>${improve()}`:''}

@@ -1,7 +1,7 @@
 /* One vector drawing drives the interactive mat, guide, print and SVG files. */
 (function(root){
   'use strict';
-  const colors = ['#ff9c7d','#ffcf69','#a9bcfa','#8cddbf','#f4abd2','#cbaff4'];
+  const colors = ['#fe906a','#e3f976','#c1adff','#9ce6d6','#ffaec6','#a8d3ff'];
   const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
   const paper = (j,i) => j.scraps[i] || j.fresh;
   const sheet = (j,i) => i<j.scraps.length ? 'Scrap '+(i+1) : 'New '+(i-j.scraps.length+1);
@@ -15,7 +15,7 @@
     const W=w*u,H=h*u;
     const left=standalone ? 0:32,top=standalone?0:30;
     const view=standalone ? '0 0 '+W+' '+H : '0 0 '+(W+52)+' '+(H+50);
-    const ink='#192d2a', rule=light?'#43554f':'#eef6df';
+    const ink='#272232', rule=light?'#43554f':'#eef6df';
     const dimsAttr=standalone?' width="'+w+j.unit+'" height="'+h+j.unit+'"':'';
     const pieces=(r?.placements||[]).filter(c=>c.board===index);
     const name=sheet(j,index)+', '+dims(b)+' '+j.unit+', '+pieces.length+' pieces, '+(b.blocked?.length||0)+' marked cells';
