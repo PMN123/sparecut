@@ -38,6 +38,8 @@ node test/evidence.cjs
 
 The tests cover 13 regression groups and 1,350 small comparisons with an independent enumerator, including all 64 damage masks of a 3 × 2 scrap. The final command regenerates [the numerical examples](examples/results.json) on standard output.
 
-## Credits
+## About the example
 
-OpenAI Codex generated the concept, software, original graphics, synthetic examples, tests and documentation. The planner uses deterministic constraint search. Results describe the sample jobs only. No real-world savings have been measured.
+The gift drive is a simulated job. The sheet counts come from a deterministic search over the marked grid. They describe this layout only. No real-world savings have been measured.
+
+The [12 Days of AI submission](https://devpost.com/software/sparecut) includes the walkthrough and development credits.
